@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="cache-control" content="no-cache,no-store,must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<title>熊猫债 · 开场</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#fff}
+  body{
+    display:grid;place-items:center;overflow:hidden;cursor:pointer;
+    font-family:system-ui,"Microsoft YaHei",sans-serif;
+    -webkit-user-select:none;user-select:none;
+  }
+  .stage{
+    position:relative;
+    width:min(100vw,calc(100vh * 16 / 9));
+    aspect-ratio:16/9;
+    overflow:hidden;background:#fff;
+  }
+  .layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .deck{position:absolute;inset:0;overflow:hidden}
+
+  /* 白幕 */
+  .white{background:#fff;opacity:1;transition:opacity .16s linear}
+  .stage:not([data-step="0"]) .white{opacity:0;pointer-events:none}
+
+  /* 纯色底 */
+  .amber{background:#FECD6D;opacity:0;transition:none}
+  .stage.amber-on .amber{opacity:1}
+  .red{background:#70191D;opacity:0;transition:none}
+  .stage.red-on .red{opacity:1}
+
+  /* 第四章橙：翻书后放大到满屏 #D1601F */
+  .orange{background:#D1601F;opacity:0;transition:opacity .34s linear}
+  .stage[data-step="35"] .orange{opacity:1;transition-delay:.55s}
+  .orange.solid{opacity:1;transition:none}
+
+  /* 视频 */
+  video.layer{object-fit:cover;opacity:0}
+  .stage[data-step="8"] .v2{opacity:1}
+  .stage[data-step="17"] .v3{opacity:1}
+  .v4{transform-origin:33% 33%;transition:transform .9s cubic-bezier(.85,0,.95,.05)}
+  .stage[data-step="34"] .v4{opacity:1}
+  .stage[data-step="35"] .v4{opacity:1;transform:scale(3.4)}
+
+  /* PPT 页面：默认点击直接切换 */
+  .page{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;display:block;
+    opacity:0;transition:none;
+  }
+  .page[data-state="active"]{opacity:1}
+  .page[data-state="past"]{opacity:0}
+
+  /* 浮起页：整页从屏幕下方升上来 */
+  .page.rise{
+    transform:translateY(100%);
+    transition:transform .85s cubic-bezier(.22,.78,.24,1);
+    will-change:transform;
+  }
+  .page.rise[data-state="active"]{transform:translateY(0)}
+  .page.rise[data-state="past"]{transition:none;transform:none}
+</style>
+</head>
+<body>
+<div class="stage" data-step="0">
+  <div class="layer white"></div>
+  <div class="layer amber"></div>
+  <div class="layer red"></div>
+  <video class="layer v2" src="coin3.mp4" muted playsinline preload="auto"></video>
+  <video class="layer v3" src="v3b.mp4" muted playsinline preload="auto"></video>
+  <video class="layer v4" src="v4c.mp4" muted playsinline preload="auto"></video>
+  <div class="layer orange"></div>
+  <div class="deck">
+    <img class="page rise" data-state="future" src="pdf01.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf02.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf03.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf04.jpg" alt="">
+    <img class="page" data-state="future" src="pdf05.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf06.jpg" alt="">
+    <img class="page" data-state="future" src="pdf07.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf08.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf09.jpg" alt="">
+    <img class="page" data-state="future" src="pdf10.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf11.jpg" alt="">
+    <img class="page" data-state="future" src="pdf12.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf13.jpg" alt="">
+    <img class="page" data-state="future" src="pdf14.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf15_ink.png" alt="">
+    <img class="page rise" data-state="future" src="pdf16.jpg" alt="">
+    <img class="page" data-state="future" src="pdf17.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf18.jpg" alt="">
+    <img class="page" data-state="future" src="pdf19.jpg" alt="">
+    <img class="page" data-state="future" src="pdf20.jpg" alt="">
+    <img class="page" data-state="future" src="pdf21.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf22.jpg" alt="">
+    <img class="page" data-state="future" src="pdf23.jpg" alt="">
+    <img class="page" data-state="future" src="pdf24.jpg" alt="">
+    <img class="page" data-state="future" src="pdf25.jpg" alt="">
+    <img class="page" data-state="future" src="pdf26.jpg" alt="">
+    <img class="page" data-state="future" src="pdf27.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf28.jpg" alt="">
+    <img class="page" data-state="future" src="pdf29.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf30_ink.png" alt="">
+    <img class="page rise" data-state="future" src="pdf31.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf32.jpg" alt="">
+    <img class="page" data-state="future" src="pdf33.jpg" alt="">
+    <img class="page" data-state="future" src="pdf34.jpg" alt="">
+    <img class="page" data-state="future" src="pdf35.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf36.jpg" alt="">
+    <img class="page" data-state="future" src="pdf37.jpg" alt="">
+    <img class="page" data-state="future" src="pdf38.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf39.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf40.jpg" alt="">
+    <img class="page rise" data-state="future" src="pdf41.jpg" alt="">
+    <img class="page" data-state="future" src="pdf42.jpg" alt="">
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage = document.querySelector('.stage');
+  var v2 = document.querySelector('.v2');
+  var v3 = document.querySelector('.v3');
+  var v4 = document.querySelector('.v4');
+  var orange = document.querySelector('.orange');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+
+  var STEP_FIRST      = 1;                              // PDF 第 1 页（封面）
+  var STEP_VIDEO2     = STEP_FIRST + 7;                 // 8 金币视频（第 7 页后）
+  var STEP_AMBER      = STEP_VIDEO2 + 1;                // 9 黄屏
+  var STEP_PAGE8      = STEP_AMBER + 1;                 // 10 第二章章节（从黄块浮起）
+  var STEP_VIDEO3     = STEP_PAGE8 + 7;                 // 17 小人推块（第 14 页后）
+  var STEP_RED        = STEP_VIDEO3 + 1;                // 18 深红 #70191D
+  var STEP_PAGE15     = STEP_RED + 1;                   // 19 第三章章节（抠图）
+  var STEP_VIDEO4     = STEP_PAGE15 + 15;               // 34 翻书（第 29 页后）
+  var STEP_ORANGE     = STEP_VIDEO4 + 1;                // 35 橙 #D1601F
+  var STEP_PAGE30     = STEP_ORANGE + 1;                // 36 第四章章节（抠图）
+  var STEP_LAST       = STEP_PAGE30 + 12;               // 48 第 42 页
+  var step = 0;
+
+  function pageIndexAt(n){
+    if (n >= STEP_FIRST && n < STEP_VIDEO2) return n - STEP_FIRST;
+    if (n >= STEP_PAGE8 && n < STEP_VIDEO3) return 7 + (n - STEP_PAGE8);
+    if (n >= STEP_PAGE15 && n < STEP_VIDEO4) return 14 + (n - STEP_PAGE15);
+    if (n >= STEP_PAGE30 && n <= STEP_LAST) return 29 + (n - STEP_PAGE30);
+    return -1;
+  }
+
+  function paintPages(n){
+    var idx = pageIndexAt(n);
+    var cut = 0;
+    if (idx < 0){
+      if (n >= STEP_PAGE30) cut = 42;
+      else if (n >= STEP_VIDEO3) cut = 14;
+      else if (n >= STEP_VIDEO2) cut = 7;
+    }
+    for (var k = 0; k < pages.length; k++){
+      var s;
+      if (idx >= 0){
+        s = (k < idx) ? 'past' : (k === idx ? 'active' : 'future');
+      } else {
+        s = (k < cut) ? 'past' : 'future';
+      }
+      if (pages[k].dataset.state !== s) pages[k].dataset.state = s;
+    }
+  }
+
+  function playVideo(el){
+    try { el.currentTime = 0; } catch(e){}
+    var p = el.play();
+    if (p && p.catch) p.catch(function(){
+      el.addEventListener('canplay', function once(){
+        el.removeEventListener('canplay', once);
+        if (step !== 0) el.play().catch(function(){});
+      });
+    });
+  }
+
+  var played = {};
+  var riseTimer = 0;
+
+  function scheduleRise(n){
+    clearTimeout(riseTimer);
+    if (n === STEP_AMBER) riseTimer = setTimeout(function(){ if (step === STEP_AMBER) go(STEP_PAGE8); }, 500);
+    else if (n === STEP_RED) riseTimer = setTimeout(function(){ if (step === STEP_RED) go(STEP_PAGE15); }, 500);
+    else if (n === STEP_ORANGE) riseTimer = setTimeout(function(){ if (step === STEP_ORANGE) go(STEP_PAGE30); }, 1400);
+  }
+
+  function go(n){
+    step = n;
+
+    stage.classList.toggle('instant', n === STEP_VIDEO2 || n === STEP_VIDEO3 || n === STEP_VIDEO4);
+    stage.setAttribute('data-step', String(n));
+    stage.classList.toggle('amber-on', n >= STEP_AMBER && n < STEP_VIDEO3);
+    stage.classList.toggle('red-on', n >= STEP_RED);
+    orange.classList.toggle('solid', n >= STEP_PAGE30);
+    paintPages(n);
+    scheduleRise(n);
+
+    if (n === STEP_VIDEO2 || n === STEP_VIDEO3 || n === STEP_VIDEO4){
+      try { document.documentElement.requestFullscreen().catch(function(){}); } catch(e){}
+      playVideo(n === STEP_VIDEO2 ? v2 : (n === STEP_VIDEO3 ? v3 : v4));
+    }
+    if (n === 0){
+      try { v2.pause(); v2.currentTime = 0; v3.pause(); v3.currentTime = 0; v4.pause(); v4.currentTime = 0; } catch(e){}
+      if (document.fullscreenElement){ document.exitFullscreen().catch(function(){}); }
+    }
+  }
+
+  v2.addEventListener('ended', function(){ played[STEP_VIDEO2] = true; if (step === STEP_VIDEO2) go(STEP_AMBER); });
+  v3.addEventListener('ended', function(){ played[STEP_VIDEO3] = true; if (step === STEP_VIDEO3) go(STEP_RED); });
+  v4.addEventListener('ended', function(){ played[STEP_VIDEO4] = true; if (step === STEP_VIDEO4) go(STEP_ORANGE); });
+
+  function backTarget(from){
+    var n = from - 1;
+    while (n > 0){
+      if (n === STEP_AMBER || n === STEP_RED || n === STEP_ORANGE){ n--; continue; }
+      if ((n === STEP_VIDEO2 || n === STEP_VIDEO3 || n === STEP_VIDEO4) && played[n]){ n--; continue; }
+      break;
+    }
+    return n < 0 ? 0 : n;
+  }
+
+  function forwardTarget(from){
+    var n = from + 1;
+    while (n <= STEP_LAST){
+      if ((n === STEP_VIDEO2 || n === STEP_VIDEO3 || n === STEP_VIDEO4) && played[n]){ n++; continue; }
+      if (n === STEP_AMBER && played[STEP_VIDEO2]){ n++; continue; }
+      if (n === STEP_RED && played[STEP_VIDEO3]){ n++; continue; }
+      if (n === STEP_ORANGE && played[STEP_VIDEO4]){ n++; continue; }
+      break;
+    }
+    return n;
+  }
+
+  function advance(){
+    if (step === 0){ go(STEP_FIRST); return; }
+    if (step === STEP_VIDEO2 || step === STEP_VIDEO3 || step === STEP_VIDEO4) return;
+    if (step === STEP_ORANGE){ go(STEP_PAGE30); return; }
+    if (step >= STEP_FIRST && step < STEP_LAST) go(forwardTarget(step));
+  }
+
+  function back(){
+    if (step <= STEP_FIRST) return;
+    go(backTarget(step));
+  }
+
+  document.addEventListener('click', advance);
+
+  var NEXT_KEYS = {' ':'1','Enter':'1','ArrowRight':'1','ArrowDown':'1','PageDown':'1','n':'1','N':'1'};
+  var PREV_KEYS = {'ArrowLeft':'1','ArrowUp':'1','PageUp':'1','p':'1','P':'1'};
+
+  document.addEventListener('keydown', function(e){
+    if (NEXT_KEYS[e.key]){ e.preventDefault(); advance(); return; }
+    if (PREV_KEYS[e.key]){ e.preventDefault(); back(); return; }
+    if (e.key === 'r' || e.key === 'R'){ e.preventDefault(); played = {}; go(0); }
+  });
+
+  var m = location.search.match(/[?&]p=(\d+)/);
+  if (m) go(Math.min(parseInt(m[1], 10), STEP_LAST));
+})();
+</script>
+</body>
+</html>
